@@ -1,0 +1,470 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root {
+    --mocha: #a08a76;
+    --blue: #a0d4e0;
+    --grey: #f2f0ea;
+    --dark: #302820;
+    --white: #ffffff;
+
+    --container-width: 1200px;
+}
+
+
+/* =========================
+   BASIC STYLES
+========================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--grey);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button {
+    font: inherit;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+section {
+    width: 100%;
+}
+
+.hero-content,
+.about,
+.work,
+.contact,
+nav {
+    width: min(100% - 2rem, var(--container-width));
+    margin-inline: auto;
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+header {
+    position: relative;
+    background-color: var(--grey);
+    border-bottom: 1px solid rgba(48, 40, 32, 0.15);
+}
+
+nav {
+    min-height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+.nav-links {
+    display: none;
+}
+
+.nav-links.active {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    position: absolute;
+    top: 70px;
+    left: 0;
+
+    width: 100%;
+
+    padding: 2rem 1rem;
+
+    background-color: var(--grey);
+
+    border-bottom: 1px solid rgba(48, 40, 32, 0.15);
+
+    z-index: 1000;
+}
+
+.nav-links a {
+    display: block;
+}
+
+.menu-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1.5rem;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: calc(100vh - 70px);
+
+    display: grid;
+    place-items: center;
+
+    padding: 4rem 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--grey),
+            var(--blue)
+        );
+}
+
+.hero-content {
+    text-align: center;
+}
+
+.eyebrow {
+    margin-bottom: 0.75rem;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    max-width: 900px;
+    margin-inline: auto;
+
+    font-size: clamp(2.5rem, 10vw, 6rem);
+    line-height: 0.95;
+
+    margin-bottom: 1.5rem;
+}
+
+.hero p:not(.eyebrow) {
+    max-width: 600px;
+    margin-inline: auto;
+    margin-bottom: 2rem;
+
+    font-size: 1rem;
+}
+
+.hero-btn,
+.contact-btn {
+    display: inline-block;
+
+    padding: 0.9rem 1.5rem;
+
+    background-color: var(--dark);
+    color: var(--white);
+
+    border-radius: 4px;
+
+    font-weight: 600;
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.hero-btn:hover,
+.contact-btn:hover {
+    transform: translateY(-3px);
+    background-color: var(--mocha);
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+    padding: 5rem 0;
+}
+
+.section-heading {
+    margin-bottom: 2rem;
+}
+
+.section-heading h2 {
+    font-size: clamp(2rem, 7vw, 4rem);
+    line-height: 1.1;
+}
+
+.about-card {
+    padding: 2rem;
+
+    background-color: var(--white);
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(48, 40, 32, 0.1);
+}
+
+.about-card h3 {
+    margin-bottom: 1rem;
+
+    font-size: 1.5rem;
+}
+
+.about-card p {
+    max-width: 700px;
+}
+
+
+/* =========================
+   WORK
+========================= */
+
+.work {
+    padding: 5rem 0;
+}
+
+.work-grid {
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 1.5rem;
+}
+
+.work-card {
+    overflow: hidden;
+
+    background-color: var(--white);
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(48, 40, 32, 0.1);
+}
+
+.card-image {
+    min-height: 220px;
+
+    display: grid;
+    place-items: center;
+
+    background-color: var(--mocha);
+
+    color: var(--white);
+
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-content h3 {
+    margin-bottom: 0.5rem;
+
+    font-size: 1.4rem;
+}
+
+.card-content p {
+    margin-bottom: 1rem;
+}
+
+.card-content a {
+    font-weight: 700;
+}
+
+.card-content a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact {
+    padding: 5rem 0;
+
+    text-align: center;
+}
+
+.contact .section-heading {
+    max-width: 800px;
+
+    margin-inline: auto;
+    margin-bottom: 2rem;
+}
+
+.contact .section-heading p:last-child {
+    margin-top: 1rem;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 2rem 1rem;
+
+    text-align: center;
+
+    background-color: var(--dark);
+
+    color: var(--white);
+
+    font-size: 0.9rem;
+}
+
+
+/* =========================
+   ACCESSIBILITY
+========================= */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 4px;
+}
+
+
+/* =========================
+   TABLET
+   768px+
+========================= */
+
+@media (min-width: 768px) {
+
+    nav {
+        min-height: 80px;
+    }
+
+    .nav-links {
+        display: flex;
+
+        align-items: center;
+
+        gap: 2rem;
+    }
+
+    .nav-links a {
+        font-size: 0.95rem;
+
+        transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+        color: var(--mocha);
+    }
+
+    .menu-btn {
+        display: none;
+    }
+
+    .hero {
+        min-height: calc(100vh - 80px);
+
+        padding: 6rem 0;
+    }
+
+    .work-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-card {
+        padding: 3rem;
+    }
+}
+
+
+/* =========================
+   DESKTOP
+   1024px+
+========================= */
+
+@media (min-width: 1024px) {
+
+    nav {
+        min-height: 90px;
+    }
+
+    .hero {
+        padding: 8rem 0;
+    }
+
+    .work-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .about-card {
+        padding: 4rem;
+    }
+
+    .work-card {
+        transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
+    }
+
+    .work-card:hover {
+        transform: translateY(-5px);
+
+        box-shadow:
+            0 15px 40px rgba(48, 40, 32, 0.12);
+    }
+}
+
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
